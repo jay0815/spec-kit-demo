@@ -1,0 +1,47 @@
+{
+  "name": "i18n-cli",
+  "version": "1.0.0",
+  "description": "Node.js CLI interface for i18n translation processing",
+  "type": "module",
+  "bin": {
+    "i18n": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/**/*.{ts,tsx}",
+    "format": "prettier --write src/**/*.{ts,tsx}"
+  },
+  "keywords": [
+    "i18n",
+    "cli",
+    "translation",
+    "internationalization"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "devDependencies": {
+    "@sindresorhus/tsconfig": "^8.1.0",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.6",
+    "@typescript-eslint/eslint-plugin": "^8.47.0",
+    "@typescript-eslint/parser": "^8.47.0",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.13"
+  },
+  "dependencies": {
+    "cosmiconfig": "^9.0.0",
+    "ink": "^6.5.1",
+    "pastel": "^4.0.0",
+    "react": "^19.2.0",
+    "zod": "^4.1.12"
+  }
+}

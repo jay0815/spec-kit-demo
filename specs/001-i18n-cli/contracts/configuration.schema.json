@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "I18n Configuration Schema",
+  "description": "Schema definition for i18n CLI configuration files",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "string",
+      "description": "Source directory or file path for translation files",
+      "examples": ["./src/locales", "./messages.json"]
+    },
+    "output": {
+      "type": "string", 
+      "description": "Destination directory for processed translation files",
+      "examples": ["./dist/locales", "./build/i18n"]
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(-[A-Z]{2})?(-[a-z]{4})?(-[A-Z]{2})?$"
+      },
+      "description": "Array of target locale codes in BCP 47 format",
+      "minItems": 1,
+      "examples": [
+        ["en", "zh", "ja"],
+        ["en-US", "zh-CN", "ja-JP"]
+      ]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["json", "yaml", "po"],
+      "default": "json",
+      "description": "Output format for translation files"
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Additional processing plugins to apply",
+      "examples": [
+        ["@i18n/plugin-pluralization", "@i18n/plugin-validation"]
+      ]
+    },
+    "exclude": {
+      "type": "array", 
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Glob patterns for files to exclude from processing",
+      "examples": [
+        ["**/*.test.json", "**/node_modules/**", "**/*.backup.*"]
+      ]
+    },
+    "include": {
+      "type": "array",
+      "items": {
+        "type": "string" 
+      },
+      "default": ["**/*.json"],
+      "description": "Glob patterns for files to include in processing",
+      "examples": [
+        ["**/*.json", "**/*.yaml"],
+        ["src/**/*.po"]
+      ]
+    },
+    "concurrency": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 4,
+      "description": "Maximum number of parallel processing operations"
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "strictMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable strict validation of translation keys and values"
+        },
+        "allowMissingKeys": {
+          "type": "boolean", 
+          "default": true,
+          "description": "Allow translation files to have missing keys"
+        },
+        "allowExtraKeys": {
+          "type": "boolean",
+          "default": true, 
+          "description": "Allow translation files to have extra keys not in source"
+        }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "preserveStructure": {
+          "type": "boolean",
+          "default": true,
+          "description": "Preserve source directory structure in output"
+        },
+        "fileNaming": {
+          "type": "string",
+          "default": "{locale}/{filename}",
+          "description": "Pattern for output file naming",
+          "examples": [
+            "{locale}/{filename}",
+            "{filename}.{locale}",
+            "locales/{locale}/{basename}.{ext}"
+          ]
+        },
+        "createIndex": {
+          "type": "boolean",
+          "default": false,
+          "description": "Create index files for easier imports"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["input", "output", "locales"],
+  "additionalProperties": false
+}

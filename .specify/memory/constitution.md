@@ -1,50 +1,94 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+同步影响报告 (Sync Impact Report)
+版本变更: 初次制定 → 1.0.0
+新增章节: 
+- 核心开发原则 (高品质代码、可测试性、用户体验、性能基线、MVP理念)
+- 质量保证要求
+- 开发流程规范
+- 治理规则
+模板一致性检查: ✅ 已验证与现有模板兼容
+后续TODO: 无
+-->
 
-## Core Principles
+# I18N 项目宪章
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## 核心原则
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. 高品质代码 (非协商条件)
+所有代码必须遵循最高质量标准。必须进行代码审查；必须遵循一致的编码规范和最佳实践；
+必须进行静态代码分析和类型检查；禁止提交未经充分测试的代码。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**理由**: 高品质代码是项目长期可维护性和团队协作效率的基础，直接影响产品稳定性和开发速度。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 测试驱动开发 (非协商条件)
+严格执行测试先行原则。必须先编写测试，获得用户/需求方确认后，确保测试失败，然后实施功能；
+严格遵循红-绿-重构循环；单元测试覆盖率必须达到 90% 以上；集成测试必须覆盖所有关键业务流程。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**理由**: 测试驱动确保功能正确性，降低回归风险，提高代码重构信心，是质量保证的核心基石。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### III. 一致与清晰的用户体验
+所有用户界面和交互必须保持高度一致性。必须遵循统一的设计语言和交互模式；
+必须进行用户体验测试和可用性验证；必须支持国际化和无障碍访问；
+错误处理和反馈机制必须清晰直观。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**理由**: 一致的用户体验降低学习成本，提高用户满意度，是产品成功的关键因素。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### IV. 性能基线要求
+系统必须满足明确的性能指标。页面加载时间不得超过 2 秒；API 响应时间不得超过 100ms；
+必须进行性能监控和优化；必须建立性能回归测试机制；必须定期进行性能审计。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**理由**: 性能直接影响用户体验和系统可扩展性，是产品竞争力的重要体现。
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### V. 最小可行产品 (MVP) 理念
+严格遵循 MVP 原则，避免过度设计。功能实现必须从最核心需求开始；
+必须验证每个功能的实际价值；禁止预先实现"可能需要"的功能；
+必须优先实现能够快速验证产品假设的功能。
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**理由**: MVP 理念确保资源有效利用，加快产品迭代速度，降低开发风险。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## 质量保证要求
+
+### 代码审查标准
+- 所有代码变更必须经过至少一人的代码审查
+- 审查必须检查功能正确性、代码质量、安全性和性能影响
+- 必须验证测试覆盖率和测试质量
+- 必须检查是否符合编码规范和架构原则
+
+### 自动化质量门禁
+- 必须通过所有自动化测试
+- 必须通过代码质量检查（ESLint、Prettier、TypeScript 等）
+- 必须通过安全扫描
+- 必须通过性能基线检查
+
+## 开发流程规范
+
+### 功能开发流程
+1. **需求分析**: 明确用户故事和验收标准
+2. **技术设计**: 制定技术方案和架构设计
+3. **测试先行**: 编写测试用例并获得确认
+4. **实现开发**: 按照 TDD 原则实现功能
+5. **质量验证**: 通过所有质量门禁
+6. **用户验收**: 获得最终用户确认
+
+### 版本管理规范
+- 使用语义化版本控制 (MAJOR.MINOR.PATCH)
+- 重大变更 (MAJOR): 不兼容的 API 变更
+- 功能变更 (MINOR): 新功能添加且向后兼容
+- 补丁变更 (PATCH): 向后兼容的缺陷修复
+
+## 治理
+
+本宪章凌驾于所有其他开发实践之上。宪章修订需要文档化、审批和迁移计划。
+
+### 合规性要求
+- 所有拉取请求和代码审查必须验证宪章合规性
+- 复杂性必须有充分理由和文档说明
+- 偏离宪章原则需要明确的例外审批流程
+- 定期进行宪章合规性审计
+
+### 持续改进
+- 定期评估宪章有效性和适用性
+- 收集团队反馈并持续优化
+- 确保宪章与项目发展同步演进
+
+**版本**: 1.0.0 | **制定日期**: 2025-11-23 | **最后修订**: 2025-11-23
